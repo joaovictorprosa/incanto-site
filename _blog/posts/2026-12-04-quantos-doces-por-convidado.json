@@ -1,0 +1,13 @@
+{
+ "slug": "quantos-doces-por-convidado",
+ "cat": "Guia",
+ "title": "Quantos doces por convidado? A conta certa para a sua festa",
+ "img": "img/festa.jpg",
+ "desc": "Guia prático para calcular quantos docinhos encomendar para a sua festa, com a conta por convidado, dicas de sabores e exemplos.",
+ "lead": "É a dúvida de toda festa. A boa notícia: a conta é simples, e a gente te ajuda.",
+ "html": "<p>Pedir doce de menos é ver a mesa vazia antes do parabéns. Pedir demais é levar caixinha para casa por uma semana. Para acertar, vale seguir uma conta simples.</p>\n<h2>A regra que a gente usa</h2>\n<p>Para festas com bolo e salgados, a conta mais comum fica entre <strong>4 e 6 doces por convidado</strong>. Na nossa calculadora usamos <strong>5 por pessoa</strong>, que costuma ser a medida certa: todo mundo come, repete, e quase nada sobra.</p>\n<table><thead><tr><th>Convidados</th><th>Doces</th><th>Centos</th><th>Valor</th></tr></thead><tbody>\n<tr><td>30</td><td>150</td><td>1,5</td><td>R$ 195</td></tr><tr><td>50</td><td>250</td><td>2,5</td><td>R$ 325</td></tr><tr><td>80</td><td>400</td><td>4</td><td>R$ 520</td></tr><tr><td>100</td><td>500</td><td>5</td><td>R$ 650</td></tr></tbody></table>\n<h2>Quando pedir mais</h2>\n<ul><li>Festas longas, que começam à tarde e vão até a noite.</li><li>Quando a mesa de doces é a estrela, sem muitos outros petiscos.</li><li>Quando a maioria dos convidados é adulta e adora doce.</li></ul>\n<h2>Quando pedir menos</h2>\n<ul><li>Festas curtas ou infantis, com muitas outras opções na mesa.</li><li>Quando o bolo é grande e vai ser servido farto.</li></ul>\n<h2>E os sabores?</h2>\n<p>Cada sabor tem mínimo de 25 unidades, e cada cento aceita até 4 sabores. Uma combinação que nunca erra: um clássico de chocolate (tradicional ou meio amargo), um de leite (ninho ou leite ninho), um especial (Ferrero Rocher ou caramelo salgado) e um diferente para surpreender (bicho de pé ou beijinho).</p>\n<p>E lembre: encomendas com <strong>pelo menos 2 dias de antecedência</strong>. Para festas grandes, quanto antes, melhor.</p>",
+ "cta": "Faça a conta em segundos na nossa calculadora.",
+ "ctab": "Abrir a calculadora",
+ "ctahref": "/#festa",
+ "date": "2026-12-04T09:00:00-03:00"
+}

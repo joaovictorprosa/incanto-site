@@ -1,0 +1,32 @@
+name: Publicar blog
+
+# Publica os artigos de _blog/posts quando chega a data de cada um.
+# Roda todo dia às 9h05 (Brasília) e também pode ser rodado à mão.
+on:
+  schedule:
+    - cron: "5 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-blog
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar páginas do blog
+        run: python3 _blog/build.py
+      - name: Salvar e publicar
+        run: |
+          git add -A blog sitemap.xml
+          git diff --cached --quiet && { echo "nada novo hoje"; exit 0; }
+          git config user.name "incanto-blog"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "blog: artigo novo publicado"
+          for i in 1 2 3; do git pull --rebase --quiet && git push --quiet && break; sleep 5; done

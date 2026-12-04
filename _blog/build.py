@@ -33,7 +33,7 @@ h1{margin:0;font:400 clamp(42px,6vw,84px)/1.03 var(--serif);letter-spacing:-.015
 .cover{aspect-ratio:16/9;overflow:hidden;margin:48px 0}.cover img{width:100%;height:100%;object-fit:cover}
 .cta{margin:64px 0 0;padding:32px;border:1px solid rgba(201,162,75,.35);display:flex;flex-direction:column;gap:18px}.cta p{margin:0;font:400 italic 28px/1.3 var(--serif);color:var(--iv)}
 .more{margin-top:96px;display:flex;flex-direction:column;gap:28px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}.post{display:flex;flex-direction:column;gap:16px;color:var(--iv)}.post .ph{aspect-ratio:16/11;overflow:hidden}.post img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.post:hover img{transform:scale(1.05)}.post h2,.post h3{margin:0;font:400 clamp(28px,3vw,40px)/1.1 var(--serif);text-wrap:balance}.post:hover h2,.post:hover h3{color:var(--gold2)}.post p{margin:0;font:300 16px/1.7 var(--sans);color:var(--mut)}
-.ft{border-top:1px solid rgba(255,255,255,.06);margin-top:120px;padding-block:28px;color:#7D776C}
+.ft{border-top:1px solid rgba(255,255,255,.06);margin-top:120px;padding-block:28px;color:#A39C90}
 @media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.art p,.art li{font-size:17px}}"""
 
 ICONS = '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">'

@@ -43,12 +43,12 @@ ORG = {"@type": "Organization", "name": "Incanto Pasticceria", "url": SITE, "log
 
 def page(title, desc, path, body, img, ld, og_type='website', extra=''):
     url = SITE + path
-    return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-T7752RKX');</script>
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#0A0A0A">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Incanto Pasticceria"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{SITE}{img}"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary_large_image">{extra}
 <link rel="alternate" type="application/rss+xml" title="Blog Incanto" href="{SITE}blog/rss.xml">
 {ICONS}{FONTS}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>{CSS}</style></head><body>
+<style>{CSS}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7752RKX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="hd"><div class="wrap"><a href="/" aria-label="Incanto Pasticceria, início"><img src="/img/logo.png" alt="Incanto Pasticceria" width="101" height="28"></a><nav style="display:flex;gap:10px;align-items:center" aria-label="Principal"><a class="k" href="/blog/" style="color:#E6E0D5;padding:12px">Blog</a><a class="btn" href="/#monte">Encomendar</a></nav></div></header>
 <main>{body}</main>
 <footer class="ft"><div class="wrap k" style="font-size:10px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>© Incanto Pasticceria · Confeitaria artesanal em Anápolis · GO</span><a href="https://www.instagram.com/pasticceriaincanto/" target="_blank" rel="noopener">@pasticceriaincanto</a></div></footer>

@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /_blog/
 Sitemap: https://incantopasticceria.com.br/sitemap.xml

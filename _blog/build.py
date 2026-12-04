@@ -43,7 +43,7 @@ ORG = {"@type": "Organization", "name": "Incanto Pasticceria", "url": SITE, "log
 
 def page(title, desc, path, body, img, ld, og_type='website', extra=''):
     url = SITE + path
-    return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-W65RJ636');</script><script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1676808004245034');fbq('track','PageView');</script>
+    return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}(function(){{var c=null;try{{c=localStorage.getItem('incanto_consent');}}catch(e){{}}var g=c==='all'?'granted':'denied';gtag('consent','default',{{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g,functionality_storage:'granted',security_storage:'granted',wait_for_update:500}});window.__incantoConsent=c;}})();</script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-W65RJ636');</script><script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('consent',window.__incantoConsent==='all'?'grant':'revoke');fbq('init','1676808004245034');fbq('track','PageView');</script>
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#0A0A0A">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Incanto Pasticceria"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{SITE}{img}"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary_large_image">{extra}
 <link rel="alternate" type="application/rss+xml" title="Blog Incanto" href="{SITE}blog/rss.xml">
@@ -51,7 +51,7 @@ def page(title, desc, path, body, img, ld, og_type='website', extra=''):
 <style>{CSS}</style></head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W65RJ636" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1676808004245034&amp;ev=PageView&amp;noscript=1"></noscript>
 <header class="hd"><div class="wrap"><a href="/" aria-label="Incanto Pasticceria, início"><img src="/img/logo.png" alt="Incanto Pasticceria" width="101" height="28"></a><nav style="display:flex;gap:10px;align-items:center" aria-label="Principal"><a class="k" href="/blog/" style="color:#E6E0D5;padding:12px">Blog</a><a class="btn" href="/#monte">Encomendar</a></nav></div></header>
 <main>{body}</main>
-<footer class="ft"><div class="wrap k" style="font-size:10px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>© Incanto Pasticceria · Confeitaria artesanal em Anápolis · GO</span><a href="https://www.instagram.com/pasticceriaincanto/" target="_blank" rel="noopener">@pasticceriaincanto</a></div></footer>
+<footer class="ft"><div class="wrap k" style="font-size:10px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>© Incanto Pasticceria · Confeitaria artesanal em Anápolis · GO</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="/privacidade/">Privacidade e cookies</a><a href="#" data-cookies>Preferências de cookies</a><a href="https://www.instagram.com/pasticceriaincanto/" target="_blank" rel="noopener">@pasticceriaincanto</a></span></div></footer><script src="/cookies.js" defer></script>
 </body></html>'''
 
 
@@ -106,13 +106,19 @@ def main():
     json.dump({"posts": [{"slug": p['slug'], "cat": p['cat'], "title": p['title'], "desc": p['desc'], "img": p['img'], "date": p['date']} for p in pub]},
               open(os.path.join(bdir, 'feed.json'), 'w'), ensure_ascii=False)
 
+    pv = os.path.join(RAIZ, '_blog', 'privacidade.html')
+    if os.path.exists(pv):
+        os.makedirs(os.path.join(RAIZ, 'privacidade'), exist_ok=True)
+        ldp = {"@context": "https://schema.org", "@type": "WebPage", "name": "Política de Privacidade e Cookies", "url": SITE + "privacidade/", "inLanguage": "pt-BR", "publisher": ORG}
+        open(os.path.join(RAIZ, 'privacidade', 'index.html'), 'w').write(page('Política de Privacidade e Cookies · Incanto Pasticceria', 'Como a Incanto Pasticceria trata seus dados pessoais e usa cookies no site, conforme a LGPD.', 'privacidade/', open(pv).read(), 'img/og.jpg', ldp))
+
     def rfc(d): return d.strftime('%a, %d %b %Y %H:%M:%S %z')
     itens = ''.join(f'<item><title>{esc(p["title"])}</title><link>{SITE}blog/{p["slug"]}/</link><guid>{SITE}blog/{p["slug"]}/</guid><pubDate>{rfc(p["_d"])}</pubDate><description>{esc(p["desc"])}</description></item>' for p in pub)
     open(os.path.join(bdir, 'rss.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Blog Incanto</title><link>{SITE}blog/</link><description>Receitas, novidades, tendências e história dos doces.</description><language>pt-BR</language>{itens}</channel></rss>')
 
     hoje = agora.strftime('%Y-%m-%d')
     ult = pub[0]['date'][:10] if pub else '2026-12-04'
-    urls = [(SITE, ult, '1.0'), (SITE + 'blog/', ult, '0.8')] + [(SITE + f"blog/{p['slug']}/", p.get('updated', p['date'])[:10], '0.7') for p in pub]
+    urls = [(SITE, ult, '1.0'), (SITE + 'blog/', ult, '0.8')] + [(SITE + f"blog/{p['slug']}/", p.get('updated', p['date'])[:10], '0.7') for p in pub] + [(SITE + 'privacidade/', '2026-12-04', '0.3')]
     open(os.path.join(RAIZ, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'<url><loc>{u}</loc><lastmod>{m}</lastmod><priority>{pr}</priority></url>' for u, m, pr in urls) + '\n</urlset>\n')
     print(f"{len(pub)} posts publicados de {len(todos)}")
 
